@@ -1,3 +1,0 @@
-- Before You Begin
-- Input Data
-  - Generating Sample File
