@@ -1,3 +1,0 @@
-Welcome to the QTLseq Analysis Pipeline Documentation!
-
-...
