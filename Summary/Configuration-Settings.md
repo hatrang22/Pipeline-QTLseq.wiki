@@ -1,0 +1,3 @@
+The configuration file **config.yaml** contains the paths to the sample file, data directory, and reference genome, as well as various parameters for SNP calling and QTLseq R. It may also include container paths and parameters for binding Singularity containers for software dependencies.
+
+...
