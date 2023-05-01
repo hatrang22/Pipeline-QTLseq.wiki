@@ -1,5 +1,5 @@
 - [Before You Begin](Summary/Before-You-Begin)
-
 - [Input Data](Summary/Input-Data)
-
   - [GSF](Summary/Input-Data/Generating-Sample-File)
+- [Configuration Settings](Summary/Configuration-Settings)
+- [Remote Running](Summary/Remote-running)
