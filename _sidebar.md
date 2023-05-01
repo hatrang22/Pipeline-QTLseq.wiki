@@ -1,5 +1,5 @@
 - [Before You Begin](Before-You-Begin)
 - [Input Data](Input-Data)
-  - [Generating Sample File](Input-Data/Generating-Sample-File)
+  - [Generating Sample File](Generating-Sample-File)
 - [Configuration Settings](Configuration-Settings)
 - [Remote Running](Remote-running)
