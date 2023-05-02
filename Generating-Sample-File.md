@@ -2,7 +2,7 @@ An example of a correct sample file is provided in the **samples.csv** file of t
 - ``SampleName``: Specifies bulk names, including ``P1`` (for Parent 1), ``P2`` (for Parent 2), ``R`` (for Resistance), ``S`` (for Sensitivity)
 - ``mode``: Sequencing mode. The valid modes are: ``PE`` (Paired-End), ``SE`` (Single-End), ``SPET`` (Single Primer Enrichment Technology with UMI), and ``SPETNOUMI`` (Single Primer Enrichment Technology without UMI)
 - ``fq1``: Forward reads (R1) sequencing data filename(s), which are required for all sequencing modes
-- ``fq2``: Reverse reads (R2) sequencing data filename(s), which are only required for PE and SPET with UMI modes
+- ``fq2``: Reverse reads (R2) or UMI sequencing data filename(s), which are only required for PE and SPET with UMI modes
 
 | SampleName | mode | fq1 | fq2 |
 | ---------- | ---- | --- | --- |
