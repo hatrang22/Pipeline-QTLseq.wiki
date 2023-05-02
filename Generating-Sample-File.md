@@ -22,9 +22,9 @@ df["SampleName"] = ["P1", "P2", "R", "S"]  # bulk names: don't need to change
 
 df["mode"] = ["SPETNOUMI", "PE", "SPET", "SPET"]  # must be pe, se, spet ou spetnoumi (case-insensitive)
 
-df["fq1"] = [R1-P1.fastq.gz, R1-P2.fastq.gz, R1-R.fastq.gz, R1-S.fastq.gz]  # list of R1 filename(s)
+df["fq1"] = ["R1-P1.fastq.gz", "R1-P2.fastq.gz", "R1-R.fastq.gz", "R1-S.fastq.gz"]  # list of R1 filename(s)
 
-df["fq2"] = [np.nan, R2-P2.fastq.gz, R2-R.fastq.gz, R2-S.fastq.gz]  # list of R2 filename(s)
+df["fq2"] = [np.nan, "R2-P2.fastq.gz", "R2-R.fastq.gz", "R2-S.fastq.gz"]  # list of R2 filename(s)
 
 df.to_csv("samples.csv", sep='\t', index=False)  # saving format and filename: don't need to change
 ```
