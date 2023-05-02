@@ -41,7 +41,7 @@ fastqc_bin    : "/work/project/gafl/tools/containers/fastqc_V0.11.8.sif"
 Otherwise, to work on the **Gafl01** server, you would use:
 
 ```yaml
-BIND : "-B /work2/project/gafl" ``
+BIND : "-B /work2/project/gafl"
 fastqc_bin    : "/work2/project/gafl/tools/containers/fastqc_V0.11.8.sif"
 ```
 
