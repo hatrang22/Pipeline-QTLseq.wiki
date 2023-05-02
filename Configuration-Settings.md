@@ -47,7 +47,7 @@ fastqc_bin    : "/work2/project/gafl/tools/containers/fastqc_V0.11.8.sif"
 
 ## 3. Remove PCR duplicates parameters
 
-The variable ``bam_remove_duplicate`` is only needed when processing **paired-end** data. To remove PCR duplicates after mapping reads, set the value to "y" for Yes. Otherwise, set it to "n" for No.
+The variable ``bam_remove_duplicate`` is only needed when processing Paired-End data. To remove PCR duplicates after mapping reads, set the value to "y" for Yes. Otherwise, set it to "n" for No.
 
 ```yaml
 bam_remove_duplicate : "y"
