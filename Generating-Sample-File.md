@@ -20,7 +20,7 @@ df = pd.DataFrame(columns=["SampleName", "mode", "fq1", "fq2"]) # required colum
 
 df["SampleName"] = ["P1", "P2", "R", "S"]  # bulk names: don't need to change
 
-df["mode"] = ["spetnoumi", "spet", "spet", "spet"]  # must be pe, se, spet ou spetnoumi (case-insensitive)
+df["mode"] = ["SPETNOUMI", "PE", "SPET", "SPET"]  # must be pe, se, spet ou spetnoumi (case-insensitive)
 
 df["fq1"] = [R1-P1.fastq.gz, R1-P2.fastq.gz, R1-R.fastq.gz, R1-S.fastq.gz]  # list of R1 filename(s)
 
