@@ -33,7 +33,12 @@ and then run the following command:
 python gen_samples.py
 ```
 
-Note that the QTLseq analysis pipeline is capable of processing multiple input files for each sample simultaneously, if needed. To specify multiple input files for a sample in the sample file, simply separate them with a semicolon (;) in the ``fq1`` and ``fq2`` column.
+Note that the QTLseq analysis pipeline is capable of processing multiple input files for each sample simultaneously, if needed. To specify multiple input files for a sample in the sample file, simply separate them with a semicolon (;) in the ``fq1`` and ``fq2`` column. For example:
+```python
+df["fq1"] = ["R1-P1.fastq.gz", "R1-P2.fastq.gz", "R1-R-1.fastq.gz;R1-R-2.fastq.gz", "R1-S-1.fastq.gz;R1-S-2.fastq.gz"]
+
+df["fq2"] = [np.nan, "R2-P2.fastq.gz", "R2-R-1.fastq.gz;R2-R-2.fastq.gz", "R2-S-1.fastq.gz;R2-S-2.fastq.gz"]  # list of R2 filename(s)
+```
 
 _**IMPORTANT:**_ 
 Please make sure the order of input files specified in the ``fq1`` column of the sample file need to corresponds correctly with the order of input files in the ``fq2``. If you are working with SE or SPET without UMI, the ``fq2`` column can be left empty.
