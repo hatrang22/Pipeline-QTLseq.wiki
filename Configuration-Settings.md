@@ -21,16 +21,58 @@ To adapt the analysis, you may need to modify the values of the parameters speci
    ``GENOME      : "Sol_mic_1.0"``
    - ``REFPATH`` : path to the directory where the reference genome file is located.
    
-   
-
-
-
-
+   ``REFPATH     : "/work2/project/gafl/Data/Solanaceae/Solanum_lycopersicum/DNA/Ref_Genome/Microtom"``
 
 **2. Singularity bind parameters and images location**
 
+Singularity bind parameters determine which host directories are mounted into the container for the analysis pipeline to access necessary software dependencies from the host system.
+
+To work on different calculation servers, you need to modify the path of the singularity images location and also the singularity bind path to match your server's directory structure.
+
+For example, to work on the **Genotoul** server, you would use:
+
+`` BIND : "-B /work/project/gafl" ``
+
+``fastqc_bin    : "/work/project/gafl/tools/containers/fastqc_V0.11.8.sif"``
+
+And to work on the **Gafl01** server, you would use:
+
+`` BIND : "-B /work2/project/gafl" ``
+
+``fastqc_bin    : "/work2/project/gafl/tools/containers/fastqc_V0.11.8.sif"``
+
+
 **3. Remove PCR duplicates parameters**
+
+The variable ``bam_remove_duplicate`` is only needed when processing **paired-end** data. To remove PCR duplicates after mapping reads, set the value to "y" for Yes. Otherwise, set it to "n" for No.
+
+``bam_remove_duplicate : "y"``
+
+The probe_length variable is specifically used when processing SPET with UMI data. It represents the length of the probe (in bases) that needs to be trimmed after removing PCR duplicates to ensure the accuracy of the subsequent SNP calling step. 
+
+``probe_length: 40``
 
 **4. GATK DP filtering parameters**
 
+Filtering SNPs by read depth helps to remove low-quality SNPs and increase the confidence in the final set of SNPs. Typically, you would want to filter SNPs based on the depth of coverage for the parents bulks and resistance/sensitivity bulks separately.
+
+   - For the parents bulks, you can use ``dp_p`` to specify the minimum read depth. For example:
+
+     ``dp_p: 5`` 
+
+     it means that SNPs with a read depth lower than 5 will be filtered out.
+
+   - For the F2 bulks, you can use ``min_dp`` et ``max_dp`` to specify the minimum et maximum read depth for each bulk. For example:
+
+     ``min_dp: 50``
+     ``max_dp: 1400``
+
+     it means that SNPs with a read depth lower than 50 or higher than 1400 will be filtered out.
+
+It's important to note that the optimal read depth filter range may vary depending on the sequencing depth and quality of your data. Therefore, it's recommended to perform some testing and optimization to determine the appropriate filter range for your specific data set.
+
 **5. Statistical parameters** 
+
+[documentation][https://raw.githubusercontent.com/bmansfeld/QTLseqr/master/vignettes/QTLseqr.pdf]
+
+
