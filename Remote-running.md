@@ -26,8 +26,11 @@ snakemake --configfile $CONFIG -s $RULES --rulegraph | dot -Tpdf > dag.pdf
 Before submitting a job to a cluster, a dry run must be performed. A dry run allows you to simulate the job without actually executing it, and it can help you identify any errors or issues in your pipeline configuration. For example, in the provided script located at **run_ezqtlseq_pipeline**, the first command is the dry run command, and the second command is the full run command. To perform a dry run, you would uncomment the first command and comment out the second command.
 
 ```slurm
+# Dry run (simulation)
 snakemake --configfile $CONFIG -s $RULES -np -j $MAX_JOBS --cluster-config $CLUSTER_CONFIG --cluster "$CLUSTER" > snakemake_dryrun.out
+# Full run
 #snakemake --configfile $CONFIG -s $RULES -p -j $MAX_JOBS --cluster-config $CLUSTER_CONFIG --cluster "$CLUSTER" 
+```
 ```
 After that you can run the **run_ezqtlseq_pipeline** script from the terminal by navigating to the directory containing the script and executing it with the command:
 
