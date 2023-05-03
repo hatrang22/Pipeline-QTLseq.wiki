@@ -38,7 +38,7 @@ BIND : "-B /work/project/gafl"
 fastqc_bin    : "/work/project/gafl/tools/containers/fastqc_V0.11.8.sif"
 ```
 
-Otherwise, to work on the **Gafl01** server, you would use:
+Otherwise, to work on the **GAFL** server, you would use:
 
 ```yaml
 BIND : "-B /work2/project/gafl"
@@ -84,19 +84,19 @@ It's important to note that the optimal read depth filter range may vary dependi
 
 To prepare the data for analysis using QTLseqR, it is necessary to filter out low-confidence SNPs.
 
-The min_depth_in_bulk and max_depth_in_bulk variables in the configuration file specify the minimum and maximum depth of reads allowed in each bulk for the SNP filtering step in the QTLseqR package. These thresholds can be applied to the total depth read (using minTotalDepth and maxTotalDepth)in BOTH bulks and/or in each bulk separately (using minSampleDepth).
+The ``min_depth_in_bulk`` and ``max_depth_in_bulk`` variables in the configuration file specify the minimum and maximum depth of reads allowed in each bulk for the SNP filtering step in the QTLseqR package. These thresholds can be applied to the total depth read (using ``minTotalDepth`` and ``maxTotalDepth``) in BOTH bulks and/or in each bulk separately (using ``minSampleDepth``):
 
 ```yaml
 min_depth_in_bulk: 100 
 max_depth_in_bulk: 1400
 ```
-For [QTLseqR analysis](https://pubmed.ncbi.nlm.nih.gov/23289725/), you need to select the appropriate bulk size that you want to analyze. For example, 48 for both R and S bulk
+For [QTLseqR analysis](https://pubmed.ncbi.nlm.nih.gov/23289725/), you need to select the appropriate bulk size that you want to analyze. For example, 48 for both R and S bulk:
 
 ```yaml
 R_bulk_size: 48
 S_bulk_size: 48
 ```
-For [G' analysis](https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1002255), default parameters from the article are used, but they can be modified to improve the analysis
+For [G' analysis](https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1002255), default parameters from the article are used, but they can be modified to improve the analysis.
 
 ```yaml
 nb_takagi_reps: 10000
@@ -105,4 +105,4 @@ filter_threshold: 0.1
 false_discovery_rate_G: 0.1
 ```
 
-[See more about package QTLseqr](https://raw.githubusercontent.com/bmansfeld/QTLseqr/master/vignettes/QTLseqr.pdf)
+You may refer to this [documentation](https://raw.githubusercontent.com/bmansfeld/QTLseqr/master/vignettes/QTLseqr.pdf) for more about the QTLseqr package.
