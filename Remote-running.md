@@ -31,7 +31,7 @@ snakemake --configfile $CONFIG -s $RULES -np -j $MAX_JOBS --cluster-config $CLUS
 # Full run
 #snakemake --configfile $CONFIG -s $RULES -p -j $MAX_JOBS --cluster-config $CLUSTER_CONFIG --cluster "$CLUSTER" 
 ```
-```
+
 After that you can run the **run_ezqtlseq_pipeline** script from the terminal by navigating to the directory containing the script and executing it with the command:
 
 ```bash
