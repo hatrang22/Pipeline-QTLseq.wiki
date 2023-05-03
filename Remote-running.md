@@ -1,19 +1,31 @@
-The analysis pipeline can be run remotely on computing clusters and allow us to efficiently process and analyze our large dataset without the need for powerful local hardware. The pipeline is tested on two different clusters, `Genotoul` and `GAFL`, as our computing resources.
+The analysis pipeline can be run remotely on computing clusters and allow us to efficiently process and analyze our large dataset without the need for powerful local hardware. The pipeline is tested on two different clusters, Genotoul and GAFL, as our computing resources.
 
-If you want to perform the analysis on the `Genotoul` cluster, please make sure to include the following lines in the **run_ezqtlseq_pipeline.slurm** script:
+If you want to perform the analysis on the Genotoul cluster, please make sure to include the following lines in the **run_ezqtlseq_pipeline.slurm** script:
 
 ```slurm
 module load bioinfo/snakemake-5.8.1
 module load system/singularity-3.5.3
 ```
 
-Otherwise, if you are working on the `GAFL` cluster, there is no need to include these lines as the required modules are already included on this cluster.
+Otherwise, if you are working on the GAFL cluster, there is no need to include these lines as the required modules are already included on this cluster.
 
-**_IMPORTANT_**: Please make sure [Singularity bind parameters and images location](Configuration Settings] was modified by the cluster used
+**_IMPORTANT_**: Please make sure that the singularity bind parameters and images location (see [Configuration Settings](Configuration-Settings)) are relevant to the cluster used. Namely, to work on the Genotoul server, you would use:
+
+   ```yaml
+   BIND : "-B /work/project/gafl"
+   fastqc_bin    : "/work/project/gafl/tools/containers/fastqc_V0.11.8.sif"
+   ```
+
+   Otherwise, to work on the GAFL server, you would use:
+
+   ```yaml
+   BIND : "-B /work2/project/gafl"
+   fastqc_bin    : "/work2/project/gafl/tools/containers/fastqc_V0.11.8.sif"
+   ```
 
 ## Generating DAG file
 
-The DAG (Directed Acyclic Graph) shows the dependencies between the different steps in your pipeline and can help you understand the workflow of your pipeline. To generate a DAG for your pipeline, you can use une of these following command:
+The DAG (Directed Acyclic Graph) shows the dependencies between the different steps in your pipeline and can help you understand the workflow of your pipeline. To generate a DAG for your pipeline, you can use one of these following commands:
 
 ```bash
 # For samples
@@ -23,7 +35,7 @@ snakemake --configfile $CONFIG -s $RULES --rulegraph | dot -Tpdf > dag.pdf
 ```
 ## Ready to run
 
-Before submitting a job to a cluster, a dry run must be performed. A dry run allows you to simulate the job without actually executing it, and it can help you identify any errors or issues in your pipeline configuration. For example, in the provided script located at **run_ezqtlseq_pipeline**, the first command is the dry run command, and the second command is the full run command. To perform a dry run, you would uncomment the first command and comment out the second command.
+Before submitting a job to cluster, a dry run should be performed to simulate the job without actually executing it, and help identify any errors or issues in your pipeline configuration. For example, in the provided code below of the script **run_ezqtlseq_pipeline.slurm**, the first command is the dry run command, and the second command is the full run command. To perform a dry run, you would uncomment the first command and comment out the second one.
 
 ```slurm
 # Dry run (simulation)
@@ -32,18 +44,15 @@ snakemake --configfile $CONFIG -s $RULES -np -j $MAX_JOBS --cluster-config $CLUS
 #snakemake --configfile $CONFIG -s $RULES -p -j $MAX_JOBS --cluster-config $CLUSTER_CONFIG --cluster "$CLUSTER" 
 ```
 
-After that you can run the **run_ezqtlseq_pipeline** script from the terminal by navigating to the directory containing the script and executing it with the command:
-
+Then you can now run the **run_ezqtlseq_pipeline.slurm** script from your terminal:
 ```bash
-./run_ezqtlseq_pipeline
+./run_ezqtlseq_pipeline.slurm
 ```
-To display the output of the dry run in the terminal, which you can use to check for any errors or issues. Follow the command below:
-
+To display the output of the dry run in the terminal, which you can use to check for any errors or issues:
 ```bash
 cat snakemake_dryrun.out
 ```
-If the head of the output file shows a list of jobs with their respective counts, this indicates that the dry run has been successful and that there are no errors in the pipeline configuration. You can then proceed to submit the actual job to the cluster with confidence
-
+If the head of the output file shows a list of jobs with their respective counts, this indicates that the dry run has been successful and there are no errors in the pipeline configuration.
 ```bash
 Building DAG of jobs...
 Job counts:
@@ -75,7 +84,7 @@ Job counts:
 	126
 ...
 ```
-Now, to submit a job to a cluster, you would comment out the first command and uncomment the second one.
+Now, you can proceed to submit the actual job to cluster with confidence. Remember to comment out the first command and uncomment the second one:
 
 ```bash
 # Dry run (simulation)
@@ -83,7 +92,7 @@ Now, to submit a job to a cluster, you would comment out the first command and u
 # Full run
 snakemake --configfile $CONFIG -s $RULES -p -j $MAX_JOBS --cluster-config $CLUSTER_CONFIG --cluster "$CLUSTER" 
 ```
-After that you can run the run_ezqtlseq_pipeline script from the terminal by navigating to the directory containing the script and executing it with the command:
+Then submit the full run job to the server:
 
 ```bash
 sbatch run_ezqtlseq_pipeline.slurm
@@ -93,8 +102,7 @@ Once it submitted, you can see a message like this
 ```bash
 Submitted batch job [JOB_ID]
 ```
-
-Additionally, you can use the command
+Additionally, you can use the command:
 
 ```bash
  squeue -u [USER_NAME]
