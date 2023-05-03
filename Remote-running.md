@@ -90,7 +90,9 @@ sbatch run_ezqtlseq_pipeline.slurm
 ```
 Once it submitted, you can see a message like this
 
+```bash
 Submitted batch job [JOB_ID]
+```
 
 Additionally, you can use the command
 
