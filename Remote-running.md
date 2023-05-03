@@ -11,7 +11,7 @@ Otherwise, if you are working on the `GAFL` cluster, there is no need to include
 
 **_IMPORTANT_**: Please make sure [Singularity bind parameters and images location](Configuration Settings] was modified by the cluster used
 
-# Generating DAG file
+## Generating DAG file
 
 The DAG (Directed Acyclic Graph) shows the dependencies between the different steps in your pipeline and can help you understand the workflow of your pipeline. To generate a DAG for your pipeline, you can use une of these following command:
 
@@ -21,7 +21,7 @@ snakemake --configfile $CONFIG -s $RULES --dag | dot -Tpdf > dag.pdf
 # For rules/steps 
 snakemake --configfile $CONFIG -s $RULES --rulegraph | dot -Tpdf > dag.pdf
 ```
-# Ready to run
+## Ready to run
 
 Before submitting a job to a cluster, a dry run must be performed. A dry run allows you to simulate the job without actually executing it, and it can help you identify any errors or issues in your pipeline configuration. For example, in the provided script located at **run_ezqtlseq_pipeline**, the first command is the dry run command, and the second command is the full run command. To perform a dry run, you would uncomment the first command and comment out the second command.
 
