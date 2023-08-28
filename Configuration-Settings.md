@@ -59,7 +59,21 @@ The ```probe_length``` variable is specifically used when processing SPET with U
 probe_length: 40
 ```
 
-## 4. GATK DP filtering parameters
+## 4. Select SNPs and INDELs parameters
+
+In the context of selecting SNPs and INDELs for analysis, you can modify the ``split_SNPs_INDELs`` parameters. This parameter controls whether to separate SNPs and INDELs into two different files or consider them all as variants in the analysis.
+
+- If ``split_SNPs_INDELs: y``, SNPs and INDELs will be separated into two files. Only the SNPs will be considered in the QTLseq analysis. The final output file, filtered.csv, will contain only the SNPs.
+- If ``split_SNPs_INDELs: n``, SNPs and INDELs will not be separated, and both will be considered as variants in the QTLseq analysis. The final output file filtered.csv will contain both SNPs and INDELs. The variable ``max_INDEL_size``. This parameter allows you to specify the maximum size for INDELs to be included in the analysis.
+```yaml
+max_INDELs_size : 10
+```
+
+For example INDELs larger than 10 bases will be filtered out. You can adjust this parameter according to your specific requirements.
+
+By modifying these parameters, you can control how SNPs and INDELs are treated in the QTLseq analysis and customize the output accordingly.
+
+## 5. GATK DP filtering parameters
 
 Filtering SNPs by read depth helps to remove low-quality SNPs and increase the confidence in the final set of SNPs. Typically, you would want to filter SNPs based on the depth of coverage for the parents bulks and resistance/sensitivity bulks separately.
 
@@ -80,7 +94,7 @@ Filtering SNPs by read depth helps to remove low-quality SNPs and increase the c
 
 It's important to note that the optimal read depth filter range may vary depending on the sequencing depth and quality of your data. Therefore, it's recommended to perform some testing and optimization to determine the appropriate filter range for your specific data set.
 
-## 5. Statistical parameters
+## 6. Statistical parameters
 
 To prepare the data for analysis using QTLseqR, it is necessary to filter out low-confidence SNPs.
 
