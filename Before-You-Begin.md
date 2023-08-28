@@ -5,5 +5,5 @@ git clone https://github.com/hatrang22/ezQTLseq.git
 ```
 - Go to the work directory:
 ```bash
-cd Pipeline-QTLseq
+cd ezQTLseq
 ```
