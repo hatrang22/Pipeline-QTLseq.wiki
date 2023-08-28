@@ -5,7 +5,7 @@ mkdir [repository_name]
 mkdir dataset
 ```
 
-Now, you need to copie all these data in the 'repository_name' that you created. To do that, follow thees commands:
+Now, you need to copie all these data in the ``repository_name`` that you created. To do that, follow thees commands:
 ```shell
 cp path_to_the_data_file path_to_the_repository_destination
 cp /work2/project/gafl/Data/Solanaceae/Solanum_lycopersicum/DNA/SPET/Invite/raw/DBC_AAOQOSDI_1_HVWC7DRXY.DUAL693_clean.fastq.gz /home/htphung/pipeline_qtlSeq/dataset 
